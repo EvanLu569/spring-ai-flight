@@ -1,0 +1,98 @@
+## application.yml
+#server:
+#  port: 9001
+#  servlet:
+#    encoding:
+#      charset: UTF-8
+#      enabled: true
+#      force: true
+#spring:
+#  # 统一数据库配置
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/spring-ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+#    username: springai
+#    password: 123456
+#  # AI
+#  ai:
+#    dashscope:
+#      api-key: ${DASHSCOPE_API_KEY}
+#      chat:
+#        options:
+#          model: qwen-plus
+#          temperature: 0.7
+#      embedding:    # 设置向量模型
+#        options:
+#          dimensions: 1536    # 向量维度
+#          model: text-embedding-v4    # 向量模型
+#      read-timeout: 30000
+#
+
+
+server:
+  port: 9001
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  # 统一数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/spring-ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: springai
+    password: 123456
+
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: update  # 开发环境使用 update，生产环境建议使用 validate
+    show-sql: true      # 显示执行的 SQL
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true        # 格式化 SQL 输出
+        jdbc:
+          time_zone: Asia/Shanghai  # 设置时区
+    open-in-view: false  # 建议关闭，避免性能问题
+
+  # Thymeleaf 配置（如果使用模板）
+  thymeleaf:
+    cache: false  # 开发时关闭缓存
+    encoding: UTF-8
+    mode: HTML
+    prefix: classpath:/templates/
+    suffix: .html
+
+  # SQL 日志配置
+  sql:
+    init:
+      platform: mysql
+      mode: always  # 总是初始化数据
+
+  # AI 配置
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: qwen-plus
+          temperature: 0.7
+      embedding:    # 设置向量模型
+        options:
+          dimensions: 1536    # 向量维度
+          model: text-embedding-v4    # 向量模型
+      read-timeout: 30000
+
+# 日志配置
+logging:
+  level:
+    com.example.springtuipiao: DEBUG      # 您的应用包路径
+    org.springframework.ai: INFO          # Spring AI 日志级别
+    org.hibernate.SQL: DEBUG              # 显示 SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # 显示 SQL 参数
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG     # JDBC 日志
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
